@@ -1,0 +1,19 @@
+-- Drop the table and any policies if it already exists to start completely fresh
+DROP TABLE IF EXISTS contacts CASCADE;
+
+-- Recreate the contacts table
+CREATE TABLE contacts (
+  id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
+  created_at timestamp with time zone DEFAULT timezone('utc'::text, now()) NOT NULL,
+  name text NOT NULL,
+  email text NOT NULL,
+  business text,
+  project_type text,
+  message text NOT NULL
+);
+
+-- Enable Row Level Security (RLS)
+ALTER TABLE contacts ENABLE ROW LEVEL SECURITY;
+
+-- Allow anonymous inserts so the public contact form can submit data
+CREATE POLICY "Allow anonymous inserts" ON contacts FOR INSERT TO anon WITH CHECK (true);

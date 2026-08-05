@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Benaiah Creatives
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <script>
+   tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          palladian: '#EEE9DF',
+          oatmeal: '#C9C1B1',
+          fantastic: '#2C3B4D',
+          flame: '#FFB162',
+          truffle: '#A35139',
+          abyssal: '#1B2632',
+        },
+        fontFamily: {
+          display: ['"Fraunces"', 'serif'],
+          body: ['"Inter"', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'monospace'],
+        }
+      }
+    }
+  }
+  </script>
+  <style>
+   html { scroll-behavior: smooth; }
+  body { background: #EEE9DF; }
+
+  .diag-down { clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); }
+  .diag-up { clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%); }
+  .diag-corner { clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 100%); }
+  .diag-notch { clip-path: polygon(0 0, 80% 0, 100% 16%, 100% 100%, 0 100%); }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  .mark path { transition: transform 0.5s ease; }
+  .mark:hover .mark-top { transform: translate(-2px,-2px); }
+  .mark:hover .mark-bottom { transform: translate(2px,2px); }
+
+  .card:hover .card-shift { transform: translate(6px,-6px); }
+  .card-shift { transition: transform 0.4s ease; }
+
+  .u-hide { display: none !important; }
+
+  ::selection { background: #FFB162; color: #1B2632; }
+
+  @keyframes popUpDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  .animate-pop {
+    animation: popUpDown 0.4s ease;
+  }
+  </style>
+ </head>
+ <body class="font-body text-abyssal antialiased">
+  <!-- NAV -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-abyssal/95 backdrop-blur border-b border-white/10">
+   <div class="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between h-20">
+    <a class="flex items-center gap-3 group cursor-pointer" data-goto-home="" href="#top">
+     <svg class="mark w-8 h-9" fill="none" viewbox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+       <lineargradient gradientunits="userSpaceOnUse" id="logoGradNav" x1="20" x2="180" y1="0" y2="220">
+        <stop offset="0" stop-color="#EEE9DF">
+        </stop>
+        <stop offset="0.45" stop-color="#FFB162">
+        </stop>
+        <stop offset="1" stop-color="#A35139">
+        </stop>
+       </lineargradient>
+      </defs>
+      <path class="mark-top" d="M100 8C68 8 40 27 40 56C40 78 53 92 74 98L146 68C150 62 152 53 152 43C152 22 132 8 100 8Z" fill="url(#logoGradNav)">
+      </path>
+      <path class="mark-bottom" d="M100 212C132 212 160 193 160 164C160 142 147 128 126 122L54 152C50 158 48 167 48 177C48 198 68 212 100 212Z" fill="url(#logoGradNav)">
+      </path>
+     </svg>
+     <span class="font-mono text-xs tracking-[0.2em] text-palladian uppercase">
+      Benaiah Creatives
+     </span>
+    </a>
+    <nav class="hidden md:flex items-center gap-10 font-mono text-xs tracking-[0.15em] uppercase text-oatmeal">
+     <a class="hover:text-flame transition-colors cursor-pointer" data-anchor="work" data-goto-home="" href="#work">
+      Work
+     </a>
+     <a class="hover:text-flame transition-colors cursor-pointer" data-anchor="services" data-goto-home="" href="#services">
+      Services
+     </a>
+     <a class="hover:text-flame transition-colors cursor-pointer" data-anchor="contact" data-goto-home="" href="#contact">
+      Contact
+     </a>
+    </nav>
+    <a class="hidden md:inline-block font-mono text-xs tracking-[0.15em] uppercase bg-flame text-abyssal px-5 py-2.5 rounded-full hover:bg-palladian transition-colors cursor-pointer" data-anchor="contact" data-goto-home="" href="#contact">
+     Start a project
+    </a>
+    <button class="md:hidden text-palladian focus:outline-none p-2 ml-auto" id="mobile-menu-btn">
+     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+      <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+      </path>
+     </svg>
+    </button>
+   </div>
+   <div class="hidden md:hidden absolute top-20 left-0 right-0 bg-abyssal/95 backdrop-blur border-b border-white/10 p-6 font-mono text-xs tracking-[0.15em] uppercase text-oatmeal text-center z-40 shadow-lg" id="mobile-menu">
+    <div class="flex flex-col gap-6">
+     <a class="hover:text-flame transition-colors cursor-pointer" data-anchor="work" data-goto-home="" href="#work">
+      Work
+     </a>
+     <a class="hover:text-flame transition-colors cursor-pointer" data-anchor="services" data-goto-home="" href="#services">
+      Services
+     </a>
+     <a class="hover:text-flame transition-colors cursor-pointer" data-anchor="contact" data-goto-home="" href="#contact">
+      Contact
+     </a>
+     <a class="bg-flame text-abyssal px-5 py-3 rounded-full hover:bg-palladian transition-colors cursor-pointer mx-auto w-full max-w-[200px]" data-anchor="contact" data-goto-home="" href="#contact">
+      Start a project
+     </a>
+    </div>
+   </div>
+  </header>
+  <div id="home-view">
+   <!-- HERO -->
+   <section class="relative bg-abyssal min-h-screen flex items-center overflow-hidden pt-20" id="top">
+    <div class="absolute top-0 right-0 w-[55%] h-full bg-fantastic diag-down">
+    </div>
+    <div class="absolute bottom-0 right-0 w-[30%] h-[45%] bg-truffle diag-corner">
+    </div>
+    <div class="relative max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32 w-full grid md:grid-cols-12 gap-8">
+     <div class="md:col-span-8 -ml-8 md:-ml-16">
+      <p class="font-mono text-xs tracking-[0.25em] text-flame uppercase mb-8">
+       Studio &nbsp;/&nbsp; MP072
+      </p>
+      <h1 class="font-display text-5xl md:text-7xl leading-[1.05] text-palladian font-medium mb-4 cursor-pointer select-none" id="motto-text">
+       <span class="inline-block">
+        Founded
+       </span>
+       <span class="inline-block">
+        to
+       </span>
+       <span class="inline-block">
+        build.
+       </span>
+       <br/>
+       <span class="inline-block">
+        Built
+       </span>
+       <span class="inline-block">
+        to
+       </span>
+       <span class="inline-block italic text-flame">
+        last.
+       </span>
+      </h1>
+      <div class="mt-10 flex items-center gap-6">
+       <a class="bg-flame text-abyssal font-mono text-xs tracking-[0.15em] uppercase px-7 py-4 rounded-full hover:bg-palladian transition-colors" href="#contact">
+        Start a project
+       </a>
+       <a class="text-palladian font-mono text-xs tracking-[0.15em] uppercase border-b border-palladian/40 pb-1 hover:border-flame hover:text-flame transition-colors" href="#work">
+        See the work
+       </a>
+      </div>
+     </div>
+    </div>
+    <div class="absolute bottom-10 left-6 md:left-10 font-mono text-xs tracking-[0.15em] text-oatmeal/70 uppercase">
+     Scroll
+     <span class="inline-block ml-2 animate-bounce">
+      &darr;
+     </span>
+    </div>
+   </section>
+   <!-- STRIP -->
+   <section class="bg-palladian border-y border-abyssal/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-6 flex flex-wrap gap-x-12 gap-y-3 justify-between font-mono text-xs tracking-[0.15em] uppercase text-fantastic/70">
+     <span>
+      Custom systems
+     </span>
+     <span>
+      Websites and apps
+     </span>
+     <span>
+      Internal tools
+     </span>
+     <span>
+      Ongoing support
+     </span>
+     <span>
+      Since 2023
+     </span>
+    </div>
+   </section>
+   <!-- SERVICES -->
+   <section class="bg-palladian py-28 md:py-36" id="services">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+     <div class="reveal grid md:grid-cols-12 gap-8 mb-20">
+      <div class="md:col-span-4">
+       <p class="font-mono text-xs tracking-[0.25em] text-truffle uppercase mb-4">
+        What we do
+       </p>
+       <h2 class="font-display text-4xl md:text-5xl font-medium text-fantastic leading-tight">
+        Three ways
+        <br/>
+        we help
+       </h2>
+      </div>
+      <div class="md:col-span-7 md:col-start-6 flex items-end">
+       <p class="text-fantastic/70 text-lg leading-relaxed">
+        Every customer is different, so every system is built for that customer. Small shops, growing teams, and larger organizations all get the same attention.
+       </p>
+      </div>
+     </div>
+     <div class="grid md:grid-cols-3 gap-px bg-abyssal/10 border border-abyssal/10">
+      <div class="reveal bg-palladian p-10 hover:bg-fantastic group transition-colors duration-300">
+       <p class="font-mono text-xs text-truffle group-hover:text-flame mb-8 transition-colors">
+        01
+       </p>
+       <h3 class="font-display text-2xl font-medium text-fantastic group-hover:text-palladian mb-4 transition-colors">
+        Custom systems
+       </h3>
+       <p class="text-fantastic/70 group-hover:text-oatmeal leading-relaxed transition-colors">
+        Order systems, booking tools, dashboards and back office software, built around your actual workflow.
+       </p>
+      </div>
+      <div class="reveal bg-palladian p-10 hover:bg-fantastic group transition-colors duration-300">
+       <p class="font-mono text-xs text-truffle group-hover:text-flame mb-8 transition-colors">
+        02
+       </p>
+       <h3 class="font-display text-2xl font-medium text-fantastic group-hover:text-palladian mb-4 transition-colors">
+        Websites and apps
+       </h3>
+       <p class="text-fantastic/70 group-hover:text-oatmeal leading-relaxed transition-colors">
+        Sites and apps that are fast, simple to use, and easy for you to update after launch.
+       </p>
+      </div>
+      <div class="reveal bg-palladian p-10 hover:bg-fantastic group transition-colors duration-300">
+       <p class="font-mono text-xs text-truffle group-hover:text-flame mb-8 transition-colors">
+        03
+       </p>
+       <h3 class="font-display text-2xl font-medium text-fantastic group-hover:text-palladian mb-4 transition-colors">
+        Ongoing support
+       </h3>
+       <p class="text-fantastic/70 group-hover:text-oatmeal leading-relaxed transition-colors">
+        Fixes, updates and new features as your business grows and your needs change.
+       </p>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- WORK -->
+   <section class="bg-abyssal py-28 md:py-36" id="work">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+     <div class="reveal flex flex-wrap items-end justify-between gap-6 mb-16">
+      <div>
+       <p class="font-mono text-xs tracking-[0.25em] text-flame uppercase mb-4">
+        Selected work
+       </p>
+       <h2 class="font-display text-4xl md:text-5xl font-medium text-palladian">
+        A few things
+        <br/>
+        we have built
+       </h2>
+      </div>
+     </div>
+     <div class="grid md:grid-cols-3 gap-6">
+      <a class="reveal card group block case-link" href="case-order-system.html">
+       <div class="card-shift aspect-[4/5] bg-flame diag-notch relative overflow-hidden flex flex-col justify-end p-7">
+        <p class="font-mono text-xs text-abyssal/70 uppercase mb-2">
+         Burning Flame
+        </p>
+        <h3 class="font-display text-2xl font-medium text-abyssal">
+         Order system
+        </h3>
+       </div>
+      </a>
+      <a class="reveal card group block case-link" href="case-dashboard.html">
+       <div class="card-shift aspect-[4/5] bg-truffle diag-notch relative overflow-hidden flex flex-col justify-end p-7">
+        <p class="font-mono text-xs text-palladian/70 uppercase mb-2">
+         Truffle Trouble
+        </p>
+        <h3 class="font-display text-2xl font-medium text-palladian">
+         Dashboard
+        </h3>
+       </div>
+      </a>
+      <a class="reveal card group block case-link" href="case-booking-tool.html">
+       <div class="card-shift aspect-[4/5] bg-fantastic diag-notch relative overflow-hidden flex flex-col justify-end p-7">
+        <p class="font-mono text-xs text-oatmeal/70 uppercase mb-2">
+         Blue Fantastic
+        </p>
+        <h3 class="font-display text-2xl font-medium text-palladian">
+         Booking tool
+        </h3>
+       </div>
+      </a>
+      <a class="reveal card group block case-link" href="case-website.html">
+       <div class="card-shift aspect-[4/5] bg-oatmeal diag-notch relative overflow-hidden flex flex-col justify-end p-7">
+        <p class="font-mono text-xs text-fantastic/60 uppercase mb-2">
+         Oatmeal
+        </p>
+        <h3 class="font-display text-2xl font-medium text-fantastic">
+         Website
+        </h3>
+       </div>
+      </a>
+      <a class="reveal card group block case-link" href="case-internal-tool.html">
+       <div class="card-shift aspect-[4/5] bg-abyssal border border-oatmeal/20 diag-notch relative overflow-hidden flex flex-col justify-end p-7">
+        <p class="font-mono text-xs text-oatmeal/50 uppercase mb-2">
+         Anchorfish Blue
+        </p>
+        <h3 class="font-display text-2xl font-medium text-palladian">
+         Internal tool
+        </h3>
+       </div>
+      </a>
+      <a class="reveal card group block case-link" href="case-mobile-app.html">
+       <div class="card-shift aspect-[4/5] bg-palladian diag-notch relative overflow-hidden flex flex-col justify-end p-7">
+        <p class="font-mono text-xs text-fantastic/50 uppercase mb-2">
+         Palladian
+        </p>
+        <h3 class="font-display text-2xl font-medium text-fantastic">
+         Mobile app
+        </h3>
+       </div>
+      </a>
+     </div>
+    </div>
+   </section>
+   <!-- STUDIO -->
+   <section class="bg-fantastic py-28 md:py-36 relative overflow-hidden" id="studio">
+    <div class="absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-truffle/20 blur-3xl">
+    </div>
+    <div class="max-w-7xl mx-auto px-6 md:px-10 relative">
+     <div class="grid md:grid-cols-12 gap-10">
+      <div class="reveal md:col-span-4">
+       <svg class="mark w-32 h-[140px] mb-8 cursor-pointer" fill="none" viewbox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+         <lineargradient gradientunits="userSpaceOnUse" id="logoGradStudio" x1="20" x2="180" y1="0" y2="220">
+          <stop offset="0" stop-color="#EEE9DF">
+          </stop>
+          <stop offset="0.45" stop-color="#FFB162">
+          </stop>
+          <stop offset="1" stop-color="#A35139">
+          </stop>
+         </lineargradient>
+        </defs>
+        <path class="mark-top" d="M100 8C68 8 40 27 40 56C40 78 53 92 74 98L146 68C150 62 152 53 152 43C152 22 132 8 100 8Z" fill="url(#logoGradStudio)">
+        </path>
+        <path class="mark-bottom" d="M100 212C132 212 160 193 160 164C160 142 147 128 126 122L54 152C50 158 48 167 48 177C48 198 68 212 100 212Z" fill="url(#logoGradStudio)">
+        </path>
+       </svg>
+       <p class="font-mono text-xs tracking-[0.25em] text-flame uppercase mb-4">
+        The studio
+       </p>
+
+      </div>
+      <div class="reveal md:col-span-7 md:col-start-6 flex flex-col justify-center gap-6">
+        <p class="text-oatmeal text-lg leading-relaxed">
+         Every project starts with how the business actually runs today. We map the parts that slow you down, then design and build a system around them, not around a template pulled from somewhere else.
+        </p>
+        <p class="text-oatmeal/70 leading-relaxed">
+         Once a system is live, the work continues. We handle fixes, updates, and new features as the business changes, so the system keeps up with you instead of falling behind.
+        </p>
+       <div class="flex gap-12 mt-4 font-mono text-xs tracking-[0.15em] uppercase text-oatmeal/60">
+        <div>
+         <p class="text-2xl font-display text-flame mb-1">
+          30+
+         </p>
+         systems built
+        </div>
+        <div>
+         <p class="text-2xl font-display text-flame mb-1">
+          100%
+         </p>
+         direct with founders
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- CONTACT -->
+   <section class="bg-abyssal py-28 md:py-40 relative overflow-hidden" id="contact">
+    <div class="absolute top-0 left-0 w-[40%] h-full bg-truffle/10 diag-up">
+    </div>
+    <div class="max-w-7xl mx-auto px-6 md:px-10 relative grid md:grid-cols-12 gap-12">
+     <div class="reveal md:col-span-5">
+      <p class="font-mono text-xs tracking-[0.25em] text-flame uppercase mb-6">
+       Start a project
+      </p>
+      <h2 class="font-display text-4xl md:text-5xl font-medium text-palladian leading-tight mb-8 -ml-8 md:-ml-16">
+       Tell us what
+       <br/>
+       your business needs.
+      </h2>
+
+      <a class="font-mono text-xs tracking-[0.15em] uppercase text-palladian border-b border-palladian/40 pb-1 hover:border-flame hover:text-flame transition-colors" href="mailto:benaiahcreatives@gmail.com">
+       benaiahcreatives@gmail.com
+      </a>
+     </div>
+     <div class="reveal md:col-span-6 md:col-start-7">
+      <form class="grid grid-cols-2 gap-5" id="contact-form">
+       <div class="col-span-2 sm:col-span-1">
+        <label class="block font-mono text-xs tracking-[0.15em] uppercase text-oatmeal/70 mb-2" for="cf-name">
+         Name
+        </label>
+        <input class="w-full bg-transparent border border-oatmeal/30 focus:border-flame outline-none rounded-lg px-4 py-3 text-palladian placeholder:text-oatmeal/40 transition-colors" id="cf-name" name="name" placeholder="Your name" required="" type="text"/>
+       </div>
+       <div class="col-span-2 sm:col-span-1">
+        <label class="block font-mono text-xs tracking-[0.15em] uppercase text-oatmeal/70 mb-2" for="cf-email">
+         Email
+        </label>
+        <input class="w-full bg-transparent border border-oatmeal/30 focus:border-flame outline-none rounded-lg px-4 py-3 text-palladian placeholder:text-oatmeal/40 transition-colors" id="cf-email" name="email" placeholder="you@business.com" required="" type="email"/>
+       </div>
+       <div class="col-span-2 sm:col-span-1">
+        <label class="block font-mono text-xs tracking-[0.15em] uppercase text-oatmeal/70 mb-2" for="cf-business">
+         Business name
+        </label>
+        <input class="w-full bg-transparent border border-oatmeal/30 focus:border-flame outline-none rounded-lg px-4 py-3 text-palladian placeholder:text-oatmeal/40 transition-colors" id="cf-business" name="business" placeholder="Optional" type="text"/>
+       </div>
+       <div class="col-span-2 sm:col-span-1">
+        <label class="block font-mono text-xs tracking-[0.15em] uppercase text-oatmeal/70 mb-2" for="cf-type">
+         What do you need
+        </label>
+        <select class="w-full bg-abyssal border border-oatmeal/30 focus:border-flame outline-none rounded-lg px-4 py-3 text-palladian transition-colors" id="cf-type" name="project_type">
+         <option>
+          Custom system
+         </option>
+         <option>
+          Website
+         </option>
+         <option>
+          Internal tool
+         </option>
+         <option>
+          Not sure yet
+         </option>
+        </select>
+       </div>
+       <div class="col-span-2">
+        <label class="block font-mono text-xs tracking-[0.15em] uppercase text-oatmeal/70 mb-2" for="cf-message">
+         Project details
+        </label>
+        <textarea class="w-full bg-transparent border border-oatmeal/30 focus:border-flame outline-none rounded-lg px-4 py-3 text-palladian placeholder:text-oatmeal/40 transition-colors resize-none" id="cf-message" name="message" placeholder="What are you building, and what timeline are you working with?" required="" rows="4"></textarea>
+       </div>
+       <div class="col-span-2 flex items-center gap-5 mt-1">
+        <button class="bg-flame text-abyssal font-mono text-xs tracking-[0.15em] uppercase px-8 py-4 rounded-full hover:bg-palladian transition-colors" type="submit">
+         Send message
+        </button>
+        <p class="font-mono text-xs tracking-[0.1em] text-oatmeal/60" id="cf-status">
+        </p>
+       </div>
+      </form>
+     </div>
+    </div>
+   </section>
+  </div>
+  <!-- CASE STUDIES -->
+  <!-- FOOTER -->
+  <footer class="bg-abyssal border-t border-white/10">
+   <div class="max-w-7xl mx-auto px-6 md:px-10 py-10 flex flex-wrap items-center justify-between gap-6">
+    <div class="flex items-center gap-3">
+     <svg class="w-6 h-[26px]" fill="none" viewbox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+       <lineargradient gradientunits="userSpaceOnUse" id="logoGradFooter" x1="20" x2="180" y1="0" y2="220">
+        <stop offset="0" stop-color="#EEE9DF">
+        </stop>
+        <stop offset="0.45" stop-color="#FFB162">
+        </stop>
+        <stop offset="1" stop-color="#A35139">
+        </stop>
+       </lineargradient>
+      </defs>
+      <path d="M100 8C68 8 40 27 40 56C40 78 53 92 74 98L146 68C150 62 152 53 152 43C152 22 132 8 100 8Z" fill="url(#logoGradFooter)">
+      </path>
+      <path d="M100 212C132 212 160 193 160 164C160 142 147 128 126 122L54 152C50 158 48 167 48 177C48 198 68 212 100 212Z" fill="url(#logoGradFooter)">
+      </path>
+     </svg>
+     <span class="font-mono text-xs tracking-[0.15em] text-oatmeal/70 uppercase">
+      Benaiah Creatives &nbsp;/&nbsp; Addis Ababa
+     </span>
+    </div>
+    <div class="flex gap-8 font-mono text-xs tracking-[0.15em] uppercase text-oatmeal/50">
+     <a class="hover:text-flame transition-colors" href="#">
+      Instagram
+     </a>
+     <a class="hover:text-flame transition-colors" href="#">
+      LinkedIn
+     </a>
+     <a class="hover:text-flame transition-colors" href="#">
+      Behance
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- SUCCESS MODAL -->
+  <div id="success-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="absolute inset-0 bg-abyssal/80 backdrop-blur-sm" id="success-modal-bg"></div>
+    <div class="relative bg-palladian p-10 md:p-14 max-w-lg w-full mx-4 shadow-2xl rounded-sm transform scale-95 transition-transform duration-300" id="success-modal-content">
+      <svg class="w-12 h-12 text-flame mb-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+      </svg>
+      <h3 class="font-display text-3xl md:text-4xl font-medium text-abyssal mb-4">Message sent</h3>
+      <p class="text-abyssal/70 text-lg leading-relaxed mb-8">
+        Thank you for reaching out. We have received your details and will get back to you within two working days.
+      </p>
+      <button id="success-modal-close" class="bg-flame text-abyssal font-mono text-xs tracking-[0.15em] uppercase px-8 py-4 rounded-full hover:bg-abyssal hover:text-palladian transition-colors">
+        Got it
+      </button>
+    </div>
+  </div>
+  <script>
+   const homeView = document.getElementById('home-view');
+  const caseViews = document.querySelectorAll('.case-view');
+
+  function showHome(anchor) {
+    caseViews.forEach(el => el.classList.add('u-hide'));
+    homeView.classList.remove('u-hide');
+    if (anchor) {
+      const target = document.getElementById(anchor);
+      if (target) {
+        requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth' }));
+      }
+      history.replaceState(null, '', '#' + anchor);
+    } else {
+      window.scrollTo(0, 0);
+      history.replaceState(null, '', '#top');
+    }
+  }
+
+  function showCase(caseId) {
+    homeView.classList.add('u-hide');
+    caseViews.forEach(el => el.classList.add('u-hide'));
+    const target = document.getElementById(caseId);
+    if (target) target.classList.remove('u-hide');
+    window.scrollTo(0, 0);
+    history.pushState(null, '', '#' + caseId);
+  }
+
+  document.querySelectorAll('[data-case]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      showCase(el.getAttribute('data-case'));
+    });
+  });
+
+  document.querySelectorAll('[data-goto-home]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      showHome(el.getAttribute('data-anchor'));
+    });
+  });
+
+  document.querySelectorAll('[data-back-to-work]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      showHome('work');
+    });
+  });
+
+  document.querySelectorAll('[data-goto-contact]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      showHome('contact');
+    });
+  });
+
+  window.addEventListener('popstate', () => {
+    const hash = window.location.hash.replace('#', '');
+    if (hash.startsWith('case-')) {
+      showCase(hash);
+    } else {
+      showHome(hash || null);
+    }
+  });
+
+  // Initial load
+  const initialHash = window.location.hash.replace('#', '');
+  if (initialHash.startsWith('case-')) {
+    showCase(initialHash);
+  }
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+
+
+  const motto = document.getElementById('motto-text');
+  if (motto) {
+    motto.addEventListener('click', () => {
+      const words = motto.querySelectorAll('span.inline-block');
+      words.forEach((word, index) => {
+        word.classList.remove('animate-pop');
+        void word.offsetWidth;
+        setTimeout(() => {
+          word.classList.add('animate-pop');
+        }, index * 100);
+      });
+    });
+  }
+
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (mobileBtn && mobileMenu) {
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+  }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://zlimvdymxssuvghkvggd.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpsaW12ZHlteHNzdXZnaGt2Z2dkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU5NTQ5NDEsImV4cCI6MjEwMTUzMDk0MX0.APnUb-3VZP5klf7BGa-scDNfFxoVyyYpFcUps6xXmto';
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const contactForm = document.getElementById('contact-form');
+    const cfStatus = document.getElementById('cf-status');
+    if (contactForm) {
+      contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const btn = contactForm.querySelector('button[type="submit"]');
+        if (btn) {
+          btn.textContent = 'Sending...';
+          btn.disabled = true;
+        }
+
+        const formData = new FormData(contactForm);
+        const payload = {
+          name: formData.get('name'),
+          email: formData.get('email'),
+          business: formData.get('business') || null,
+          project_type: formData.get('project_type') || null,
+          message: formData.get('message')
+        };
+
+        try {
+          const { error } = await supabaseClient
+            .from('contacts')
+            .insert([payload]);
+
+          if (error) throw error;
+          
+          cfStatus.textContent = '';
+          const modal = document.getElementById('success-modal');
+          const content = document.getElementById('success-modal-content');
+          if (modal && content) {
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.classList.add('opacity-100');
+            content.classList.remove('scale-95');
+            content.classList.add('scale-100');
+          }
+          contactForm.reset();
+        } catch (err) {
+          console.error(err);
+          cfStatus.textContent = 'Error sending message. Please try again.';
+          cfStatus.className = 'font-mono text-xs tracking-[0.1em] text-red-500';
+        } finally {
+          if (btn) {
+            btn.textContent = 'Send message';
+            btn.disabled = false;
+          }
+        }
+      });
+    }
+
+    const modal = document.getElementById('success-modal');
+    const content = document.getElementById('success-modal-content');
+    const modalClose = document.getElementById('success-modal-close');
+    const modalBg = document.getElementById('success-modal-bg');
+    
+    function closeModal() {
+      if (modal && content) {
+        modal.classList.remove('opacity-100');
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        content.classList.remove('scale-100');
+        content.classList.add('scale-95');
+      }
+    }
+
+    if (modalClose) modalClose.addEventListener('click', closeModal);
+    if (modalBg) modalBg.addEventListener('click', closeModal);
+  </script>
+ </body>
+</html>
